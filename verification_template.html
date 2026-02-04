@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body>
+    <!-- The Partial View Content -->
+    <div id="partial-content">
+        <!-- Content from output.html will be inserted here -->
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#partial-content').load('output.html', function() {
+                // After loading, we might need to re-trigger reveal observer if it's already run
+                // but script.js already runs on document.ready, so it might work if script.js is loaded AFTER or if it handles dynamically added content.
+                // Actually, script.js uses $('.cms-content-root .reveal').each(...) which only works for existing elements.
+                // I'll adjust script.js to handle this or just put output.html content directly in this template for verification.
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
-:root {
+
+.cms-content-root {
     --primary-blue: #2563eb;
     --primary-blue-dark: #1d4ed8;
     --bg-blue-light: #eff6ff;
@@ -10,41 +11,43 @@
     --white: #ffffff;
     --radius-lg: 8px;
     --radius-xl: 12px;
+
+    font-family: 'Pretendard', 'Noto Sans KR', 'Manrope', sans-serif;
+    color: var(--text-gray-900);
 }
-.dm-flex-center {
+
+.cms-content-root .cms-flex-center {
     display: flex !important;
     justify-content: center !important;
     flex-wrap: wrap !important;
     margin: 0 auto !important;
 }
-.dm-center-col {
+
+.cms-content-root .cms-center-column {
     float: none !important;
     margin: 0 auto !important;
     width: 100% !important;
     display: block !important;
 }
-.dimode-unit {
+
+.cms-content-root .cms-content-item {
     width: 100% !important;
     display: flex !important;
     justify-content: center !important;
-}
-.material-symbols-outlined {
-    display: block !important;
-}
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Pretendard', 'Noto Sans KR', 'Manrope', sans-serif;
-}
-.dimode-component-WIDE {
-    width: 100%;
-    overflow: hidden;
-}
-.dimode-unit {
     flex-direction: column !important;
     align-items: center !important;
 }
-.section-wrapper {
+
+.cms-content-root .material-symbols-outlined {
+    display: block !important;
+}
+
+.cms-content-root .cms-full-width-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.cms-content-root .section-wrapper {
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
@@ -52,36 +55,43 @@ body {
     flex-direction: column;
     align-items: center;
 }
-.grace-church-nav-wrap {
+
+/* Navigation */
+.cms-content-root .grace-church-nav-wrap {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
 }
-.grace-church-nav-wrap .dimode-component {
+
+.cms-content-root .grace-church-nav-wrap .cms-inner-container {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
-.grace-church-nav {
+
+.cms-content-root .grace-church-nav {
     width: 100%;
 }
-.grace-church-nav .nav-container {
+
+.cms-content-root .grace-church-nav .nav-container {
     width: 100%;
     padding: 1rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-.nav-logo {
+
+.cms-content-root .nav-logo {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
     color: var(--text-gray-900);
 }
-.nav-logo .icon-box {
+
+.cms-content-root .nav-logo .icon-box {
     width: 40px;
     height: 40px;
     background: var(--primary-blue);
@@ -91,27 +101,43 @@ body {
     align-items: center;
     justify-content: center;
 }
-.nav-logo .icon-box .material-symbols-outlined {
+
+.cms-content-root .nav-logo .icon-box .material-symbols-outlined {
     font-size: 20px;
 }
-.nav-logo .logo-text {
+
+.cms-content-root .nav-logo .logo-text {
     font-size: 1.25rem;
     font-weight: 600;
 }
-.nav-menu {
+
+.cms-content-root .nav-menu {
     display: flex;
     gap: 2rem;
 }
-.nav-link {
+
+.cms-content-root .nav-link {
     text-decoration: none;
     color: var(--text-gray-700);
     font-weight: 500;
     transition: color 0.3s;
 }
-.nav-link:hover {
+
+.cms-content-root .nav-link:hover {
     color: var(--primary-blue);
 }
-.grace-church-hero-wrap .dimode-component {
+
+.cms-content-root .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-gray-900);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* Hero */
+.cms-content-root .grace-church-hero-wrap .cms-inner-container {
     height: 100vh;
     background-size: cover;
     background-position: center;
@@ -119,14 +145,16 @@ body {
     display: flex;
     align-items: center;
 }
-.grace-church-hero-wrap .dimode-component::before {
+
+.cms-content-root .grace-church-hero-wrap .cms-inner-container::before {
     content: '';
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
     pointer-events: none;
 }
-.hero-content {
+
+.cms-content-root .hero-content {
     position: relative;
     z-index: 1;
     color: var(--white);
@@ -136,30 +164,36 @@ body {
     align-items: center;
     width: 100%;
 }
-.hero-title {
+
+.cms-content-root .hero-title {
     font-size: 5rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
     letter-spacing: 0.05em;
 }
-.hero-description {
+
+.cms-content-root .hero-description {
     max-width: 800px;
     margin-bottom: 3rem;
 }
-.verse-text {
+
+.cms-content-root .verse-text {
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
 }
-.verse-ref {
+
+.cms-content-root .verse-ref {
     font-size: 1.25rem;
     color: #93c5fd;
     font-weight: 500;
 }
-.hero-buttons {
+
+.cms-content-root .hero-buttons {
     display: flex;
     gap: 1rem;
 }
-.btn {
+
+.cms-content-root .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -169,31 +203,38 @@ body {
     border-radius: var(--radius-lg);
     transition: all 0.3s;
 }
-.btn .material-symbols-outlined {
+
+.cms-content-root .btn .material-symbols-outlined {
     font-size: 20px;
 }
-.btn-primary {
+
+.cms-content-root .btn-primary {
     background: var(--primary-blue);
     color: var(--white);
 }
-.btn-primary:hover {
+
+.cms-content-root .btn-primary:hover {
     background: var(--primary-blue-dark);
 }
-.btn-outline {
+
+.cms-content-root .btn-outline {
     background: rgba(255, 255, 255, 0.1);
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(4px);
 }
-.btn-outline:hover {
+
+.cms-content-root .btn-outline:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: var(--white);
 }
-.scroll-indicator {
+
+.cms-content-root .scroll-indicator {
     position: absolute;
     bottom: -40px;
 }
-.mouse {
+
+.cms-content-root .mouse {
     width: 24px;
     height: 40px;
     border: 2px solid rgba(255, 255, 255, 0.5);
@@ -202,56 +243,67 @@ body {
     justify-content: center;
     padding-top: 8px;
 }
-.wheel {
+
+.cms-content-root .wheel {
     width: 6px;
     height: 12px;
     background: rgba(255, 255, 255, 0.7);
     border-radius: 3px;
-    animation: scroll 1.5s infinite;
+    animation: cms-scroll-anim 1.5s infinite;
 }
-@keyframes scroll {
+
+@keyframes cms-scroll-anim {
     0% { transform: translateY(0); opacity: 1; }
     100% { transform: translateY(10px); opacity: 0; }
 }
-.grace-church-about-wrap {
+
+/* Sections General */
+.cms-content-root .grace-church-about-wrap {
     padding: 80px 0;
     background: var(--white);
 }
-.section-header {
+
+.cms-content-root .section-header {
     text-align: center;
     margin-bottom: 4rem;
 }
-.section-title {
+
+.cms-content-root .section-title {
     font-size: 3rem;
     font-weight: 700;
     color: var(--text-gray-900);
     margin-bottom: 1rem;
 }
-.title-underline {
+
+.cms-content-root .title-underline {
     width: 80px;
     height: 4px;
     background: var(--primary-blue);
     margin: 0 auto 1.5rem;
 }
-.title-underline-left {
+
+.cms-content-root .title-underline-left {
     width: 80px;
     height: 4px;
     background: var(--primary-blue);
     margin: 0 0 1.5rem 0;
     align-self: flex-start;
 }
-.section-subtitle {
+
+.cms-content-root .section-subtitle {
     font-size: 1.125rem;
     color: var(--text-gray-600);
     line-height: 1.6;
 }
-.about-grid {
+
+.cms-content-root .about-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
     width: 100%;
 }
-.about-card {
+
+.cms-content-root .about-card {
     background: var(--white);
     border: 1px solid #e5e7eb;
     border-radius: var(--radius-lg);
@@ -259,11 +311,13 @@ body {
     transition: all 0.3s;
     text-align: left;
 }
-.about-card:hover {
+
+.cms-content-root .about-card:hover {
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     transform: translateY(-4px);
 }
-.card-icon {
+
+.cms-content-root .card-icon {
     width: 56px;
     height: 56px;
     background: var(--bg-blue-light);
@@ -275,41 +329,49 @@ body {
     margin-bottom: 1.25rem;
     transition: all 0.3s;
 }
-.about-card:hover .card-icon {
+
+.cms-content-root .about-card:hover .card-icon {
     background: var(--primary-blue);
     color: var(--white);
 }
-.card-title {
+
+.cms-content-root .card-title {
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--text-gray-900);
     margin-bottom: 0.75rem;
 }
-.flex-title {
+
+.cms-content-root .flex-title {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
-.card-desc {
+
+.cms-content-root .card-desc {
     color: var(--text-gray-600);
     line-height: 1.6;
 }
-.grace-church-evangelism-wrap,
-.grace-church-prayer-wrap {
+
+.cms-content-root .grace-church-evangelism-wrap,
+.cms-content-root .grace-church-prayer-wrap {
     padding: 80px 0;
     background: var(--bg-gray-50);
 }
-.grace-church-prayer-wrap {
+
+.cms-content-root .grace-church-prayer-wrap {
     background: var(--white);
 }
-.section-title-box {
+
+.cms-content-root .section-title-box {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1rem;
     width: 100%;
 }
-.title-icon {
+
+.cms-content-root .title-icon {
     width: 48px;
     height: 48px;
     background: var(--primary-blue);
@@ -319,7 +381,8 @@ body {
     align-items: center;
     justify-content: center;
 }
-.title-desc {
+
+.cms-content-root .title-desc {
     font-size: 1.125rem;
     color: var(--text-gray-600);
     font-weight: 500;
@@ -327,126 +390,177 @@ body {
     width: 100%;
     text-align: left;
 }
-.content-row {
+
+.cms-content-root .content-row {
     display: flex;
     gap: 3rem;
     align-items: flex-start;
     width: 100%;
 }
-.content-row.reverse {
+
+.cms-content-root .content-row.reverse {
     flex-direction: row-reverse;
 }
-.image-box {
+
+.cms-content-root .image-box {
     flex: 1;
     border-radius: var(--radius-xl);
     overflow: hidden;
     height: 500px;
 }
-.grace-church-prayer-wrap .image-box {
+
+.cms-content-root .grace-church-prayer-wrap .image-box {
     height: 650px;
 }
-.image-box img {
+
+.cms-content-root .image-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.text-box-group {
+
+.cms-content-root .text-box-group {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2rem;
 }
-.text-card {
+
+.cms-content-root .text-card {
     padding: 2rem;
     border-radius: var(--radius-xl);
     text-align: left;
 }
-.white-card {
+
+.cms-content-root .white-card {
     background: var(--white);
     border: 1px solid #f3f4f6;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
-.blue-card {
+
+.cms-content-root .blue-card {
     background: var(--primary-blue);
     color: var(--white);
 }
-.gray-card {
+
+.cms-content-root .gray-card {
     background: var(--bg-gray-50);
     border: 1px solid #e5e7eb;
 }
-.accent-bar {
+
+.cms-content-root .accent-bar {
     display: inline-block;
     width: 8px;
     height: 32px;
     background: var(--primary-blue);
     border-radius: 4px;
 }
-.text-card .card-title {
+
+.cms-content-root .text-card .card-title {
     font-size: 1.5rem;
     margin-bottom: 1rem;
 }
-.text-card .card-text {
+
+.cms-content-root .text-card .card-text {
     line-height: 1.7;
     color: inherit;
 }
-.white-card .card-text {
+
+.cms-content-root .white-card .card-text {
     color: var(--text-gray-700);
 }
-.info-badge {
+
+.cms-content-root .info-badge {
     margin-top: 1.5rem;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(4px);
     border-radius: 8px;
     padding: 1.5rem;
 }
-.badge-title {
+
+.cms-content-root .badge-title {
     font-weight: 600;
     margin-bottom: 1rem;
 }
-.badge-text {
+
+.cms-content-root .badge-text {
     font-size: 0.875rem;
     opacity: 0.9;
     line-height: 1.6;
 }
-.verse-card {
+
+.cms-content-root .verse-card {
     background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
     border: 1px solid #dbeafe;
 }
-.verse-quote {
+
+.cms-content-root .verse-quote {
     font-size: 1.125rem;
     font-style: italic;
     color: var(--text-gray-700);
     margin-bottom: 1rem;
     line-height: 1.6;
 }
-.verse-card .verse-ref {
+
+.cms-content-root .verse-card .verse-ref {
     color: var(--primary-blue);
     font-weight: 600;
 }
+
+/* Reveal Animation */
+.cms-content-root .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.cms-content-root .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
 @media (max-width: 1024px) {
-    .about-grid {
+    .cms-content-root .about-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
 @media (max-width: 768px) {
-    .hero-title {
+    .cms-content-root .hero-title {
         font-size: 3.5rem;
     }
-    .about-grid {
+    .cms-content-root .about-grid {
         grid-template-columns: 1fr;
     }
-    .content-row, .content-row.reverse {
+    .cms-content-root .content-row,
+    .cms-content-root .content-row.reverse {
         flex-direction: column;
         gap: 2rem;
     }
-    .image-box {
+    .cms-content-root .image-box {
         height: 300px;
         width: 100%;
     }
-    .nav-menu {
+    .cms-content-root .nav-menu {
         display: none;
     }
-    .section-title {
+    .cms-content-root .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 1rem;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        gap: 1rem;
+    }
+    .cms-content-root .mobile-menu-btn {
+        display: block;
+    }
+    .cms-content-root .section-title {
         font-size: 2.25rem;
     }
 }
