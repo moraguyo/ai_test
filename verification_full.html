@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+.cms-content-root {
+    --primary-blue: #2563eb;
+    --primary-blue-dark: #1d4ed8;
+    --bg-blue-light: #eff6ff;
+    --text-gray-900: #111827;
+    --text-gray-700: #374151;
+    --text-gray-600: #4b5563;
+    --bg-gray-50: #f9fafb;
+    --white: #ffffff;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+
+    font-family: 'Pretendard', 'Noto Sans KR', 'Manrope', sans-serif;
+    color: var(--text-gray-900);
+}
+
+.cms-content-root .cms-flex-center {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    margin: 0 auto !important;
+}
+
+.cms-content-root .cms-center-column {
+    float: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+.cms-content-root .cms-content-item {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.cms-content-root .material-symbols-outlined {
+    display: block !important;
+}
+
+.cms-content-root .cms-full-width-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.cms-content-root .section-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Navigation */
+.cms-content-root .grace-church-nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.cms-content-root .grace-church-nav-wrap .cms-inner-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.cms-content-root .grace-church-nav {
+    width: 100%;
+}
+
+.cms-content-root .grace-church-nav .nav-container {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cms-content-root .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-gray-900);
+}
+
+.cms-content-root .nav-logo .icon-box {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cms-content-root .nav-logo .icon-box .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.cms-content-root .nav-logo .logo-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.cms-content-root .nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.cms-content-root .nav-link {
+    text-decoration: none;
+    color: var(--text-gray-700);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.cms-content-root .nav-link:hover {
+    color: var(--primary-blue);
+}
+
+.cms-content-root .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-gray-900);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* Hero */
+.cms-content-root .grace-church-hero-wrap .cms-inner-container {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cms-content-root .grace-church-hero-wrap .cms-inner-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+.cms-content-root .hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.cms-content-root .hero-title {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+}
+
+.cms-content-root .hero-description {
+    max-width: 800px;
+    margin-bottom: 3rem;
+}
+
+.cms-content-root .verse-text {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.cms-content-root .verse-ref {
+    font-size: 1.25rem;
+    color: #93c5fd;
+    font-weight: 500;
+}
+
+.cms-content-root .hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.cms-content-root .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s;
+}
+
+.cms-content-root .btn .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.cms-content-root .btn-primary {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.cms-content-root .btn-primary:hover {
+    background: var(--primary-blue-dark);
+}
+
+.cms-content-root .btn-outline {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.cms-content-root .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--white);
+}
+
+.cms-content-root .scroll-indicator {
+    position: absolute;
+    bottom: -40px;
+}
+
+.cms-content-root .mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.cms-content-root .wheel {
+    width: 6px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 3px;
+    animation: cms-scroll-anim 1.5s infinite;
+}
+
+@keyframes cms-scroll-anim {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0; }
+}
+
+/* Sections General */
+.cms-content-root .grace-church-about-wrap {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.cms-content-root .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.cms-content-root .section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-gray-900);
+    margin-bottom: 1rem;
+}
+
+.cms-content-root .title-underline {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-blue);
+    margin: 0 auto 1.5rem;
+}
+
+.cms-content-root .title-underline-left {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-blue);
+    margin: 0 0 1.5rem 0;
+    align-self: flex-start;
+}
+
+.cms-content-root .section-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-gray-600);
+    line-height: 1.6;
+}
+
+.cms-content-root .about-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.cms-content-root .about-card {
+    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.cms-content-root .about-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.cms-content-root .card-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--bg-blue-light);
+    color: var(--primary-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    transition: all 0.3s;
+}
+
+.cms-content-root .about-card:hover .card-icon {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.cms-content-root .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-gray-900);
+    margin-bottom: 0.75rem;
+}
+
+.cms-content-root .flex-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cms-content-root .card-desc {
+    color: var(--text-gray-600);
+    line-height: 1.6;
+}
+
+.cms-content-root .grace-church-evangelism-wrap,
+.cms-content-root .grace-church-prayer-wrap {
+    padding: 80px 0;
+    background: var(--bg-gray-50);
+}
+
+.cms-content-root .grace-church-prayer-wrap {
+    background: var(--white);
+}
+
+.cms-content-root .section-title-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.cms-content-root .title-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cms-content-root .title-desc {
+    font-size: 1.125rem;
+    color: var(--text-gray-600);
+    font-weight: 500;
+    margin-bottom: 4rem;
+    width: 100%;
+    text-align: left;
+}
+
+.cms-content-root .content-row {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.cms-content-root .content-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.cms-content-root .image-box {
+    flex: 1;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    height: 500px;
+}
+
+.cms-content-root .grace-church-prayer-wrap .image-box {
+    height: 650px;
+}
+
+.cms-content-root .image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cms-content-root .text-box-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.cms-content-root .text-card {
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    text-align: left;
+}
+
+.cms-content-root .white-card {
+    background: var(--white);
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cms-content-root .blue-card {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.cms-content-root .gray-card {
+    background: var(--bg-gray-50);
+    border: 1px solid #e5e7eb;
+}
+
+.cms-content-root .accent-bar {
+    display: inline-block;
+    width: 8px;
+    height: 32px;
+    background: var(--primary-blue);
+    border-radius: 4px;
+}
+
+.cms-content-root .text-card .card-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.cms-content-root .text-card .card-text {
+    line-height: 1.7;
+    color: inherit;
+}
+
+.cms-content-root .white-card .card-text {
+    color: var(--text-gray-700);
+}
+
+.cms-content-root .info-badge {
+    margin-top: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.cms-content-root .badge-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.cms-content-root .badge-text {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.cms-content-root .verse-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    border: 1px solid #dbeafe;
+}
+
+.cms-content-root .verse-quote {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--text-gray-700);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.cms-content-root .verse-card .verse-ref {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* Reveal Animation */
+.cms-content-root .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.cms-content-root .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .cms-content-root .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .cms-content-root .hero-title {
+        font-size: 3.5rem;
+    }
+    .cms-content-root .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .cms-content-root .content-row,
+    .cms-content-root .content-row.reverse {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .cms-content-root .image-box {
+        height: 300px;
+        width: 100%;
+    }
+    .cms-content-root .nav-menu {
+        display: none;
+    }
+    .cms-content-root .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 1rem;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        gap: 1rem;
+    }
+    .cms-content-root .mobile-menu-btn {
+        display: block;
+    }
+    .cms-content-root .section-title {
+        font-size: 2.25rem;
+    }
+}
+    </style>
+</head>
+<body style="margin:0; padding:0;">
+<div class="cms-content-root">
+    <!-- Navigation -->
+    <div class="cms-full-width-wrapper grace-church-nav-wrap">
+        <div class="cms-inner-container">
+            <div class="cms-row-box row container cms-flex-center">
+                <div class="cms-inner-container col-sm-12 cms-center-column">
+                    <div class="cms-content-item" data-type="text">
+                        <nav class="grace-church-nav">
+                            <div class="nav-container">
+                                <a href="#" class="nav-logo">
+                                    <div class="icon-box">
+                                        <span class="material-symbols-outlined">church</span>
+                                    </div>
+                                    <span class="logo-text">은혜교회</span>
+                                </a>
+                                <div class="nav-menu">
+                                    <a href="#about" class="nav-link">사역소개</a>
+                                    <a href="#evangelism" class="nav-link">전도사역</a>
+                                    <a href="#prayer" class="nav-link">기도사역</a>
+                                </div>
+                                <!-- Mobile Menu Toggle -->
+                                <button class="mobile-menu-btn" aria-label="메뉴 열기">
+                                    <span class="material-symbols-outlined">menu</span>
+                                </button>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="cms-full-width-wrapper grace-church-hero-wrap">
+        <div class="cms-inner-container" style="background-image: url('[ASSET_PATH]/hero-bg.jpg');"> <!-- @layoutPath/Images/ -->
+            <div class="cms-row-box row container cms-flex-center">
+                <div class="cms-inner-container col-sm-12 cms-center-column">
+                    <div class="cms-content-item" data-type="text">
+                        <div class="hero-content">
+                            <h1 class="hero-title">은혜교회 사역</h1>
+                            <div class="hero-description">
+                                <p class="verse-text">무엇이든지 원하는 대로 구하라 그리하면 이루리라</p>
+                                <p class="verse-ref">(요한복음 15:7)</p>
+                            </div>
+                            <div class="hero-buttons">
+                                <a href="#evangelism" class="btn btn-primary btn-action">
+                                    <span class="material-symbols-outlined">menu_book</span>
+                                    전도사역 게시판
+                                </a>
+                                <a href="#prayer" class="btn btn-outline btn-action">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                    기도사역 게시판
+                                </a>
+                            </div>
+                            <div class="scroll-indicator">
+                                <div class="mouse">
+                                    <div class="wheel"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="cms-full-width-wrapper grace-church-about-wrap reveal">
+        <div class="cms-inner-container">
+            <div class="cms-row-box row container cms-flex-center">
+                <div class="cms-inner-container col-sm-12 cms-center-column">
+                    <div class="cms-content-item" data-type="text">
+                        <div class="section-wrapper">
+                            <div class="section-header">
+                                <h2 class="section-title">은혜교회 사역</h2>
+                                <div class="title-underline"></div>
+                                <p class="section-subtitle">하나님의 말씀과 사랑으로 지역사회와 세상을 섬기는<br>은혜교회의 다양한 사역을 소개합니다</p>
+                            </div>
+                            <div class="about-grid">
+                                <div class="about-card">
+                                    <div class="card-icon">
+                                        <span class="material-symbols-outlined">menu_book</span>
+                                    </div>
+                                    <h3 class="card-title">전도사역</h3>
+                                    <p class="card-desc">복음을 전하고 선포하는 귀한 사역에 함께합니다</p>
+                                </div>
+                                <div class="about-card">
+                                    <div class="card-icon">
+                                        <span class="material-symbols-outlined">favorite</span>
+                                    </div>
+                                    <h3 class="card-title">기도사역</h3>
+                                    <p class="card-desc">중보기도를 통해 하나님의 뜻을 이루어갑니다</p>
+                                </div>
+                                <div class="about-card">
+                                    <div class="card-icon">
+                                        <span class="material-symbols-outlined">groups</span>
+                                    </div>
+                                    <h3 class="card-title">공동체</h3>
+                                    <p class="card-desc">사랑과 헌신으로 함께하는 믿음의 공동체</p>
+                                </div>
+                                <div class="about-card">
+                                    <div class="card-icon">
+                                        <span class="material-symbols-outlined">auto_awesome</span>
+                                    </div>
+                                    <h3 class="card-title">은혜</h3>
+                                    <p class="card-desc">하나님의 은혜 안에서 성장하는 교회</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evangelism Section -->
+    <div id="evangelism" class="cms-full-width-wrapper grace-church-evangelism-wrap reveal">
+        <div class="cms-inner-container">
+            <div class="cms-row-box row container cms-flex-center">
+                <div class="cms-inner-container col-sm-12 cms-center-column">
+                    <div class="cms-content-item" data-type="text">
+                        <div class="section-wrapper">
+                            <div class="section-title-box">
+                                <div class="title-icon">
+                                    <span class="material-symbols-outlined">menu_book</span>
+                                </div>
+                                <h2 class="section-title">전도사역</h2>
+                            </div>
+                            <div class="title-underline-left"></div>
+                            <p class="title-desc">복음을 전하고 선포하는 예수님의 증인으로 함께합니다</p>
+                            <div class="content-row">
+                                <div class="image-box">
+                                    <img src="[ASSET_PATH]/evangelism-main.jpg" alt="전도사역"> <!-- @layoutPath/Images/ -->
+                                </div>
+                                <div class="text-box-group">
+                                    <div class="text-card white-card">
+                                        <h3 class="card-title flex-title"><span class="accent-bar"></span>전도란 무엇인가?</h3>
+                                        <p class="card-text">전도란 복음을 전하고 선포하는것을 말합니다. '예수님의 증인이 되어 전한다' 라는 뜻입니다. 헬라어 '유앙게리조'는 원래 결혼소식을 전하거나 또는 전쟁 승리의 소식을 전할때 사용되었던 단어인데 그것이 신약 성경의 저자들에 의해 예수 그리스도의 좋은 소식을 전하는 자신들의 활동을 나타내는 단어로 사용되었습니다.</p>
+                                    </div>
+                                    <div class="text-card blue-card">
+                                        <h3 class="card-title flex-title"><span class="material-symbols-outlined">groups</span>전도특공대 소개</h3>
+                                        <p class="card-text">저희 은혜교회는 지역사회의 복음화를 위해 한 주간 동안 2차례의 전도특공대 사역을 감당하고 있습니다. 복음을 전하는 일에 헌신된 일꾼들이 함께모여 기도와 말씀으로 무장하고 흩어져 전도에 힘쓰고 있습니다.</p>
+                                        <div class="info-badge">
+                                            <h4 class="badge-title flex-title"><span class="material-symbols-outlined">check_circle</span>참여 안내</h4>
+                                            <p class="badge-text">그리스도의 복음을 위한 이 귀한 사역에 동참을 원하시는 분은 교회출석 6개월 이상의 교인으로 복음 전도의 열정을 가지신 분이라면 누구나 교회사무실에 신청하신 후 사역 승인후 함께하실 수 있습니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prayer Section -->
+    <div id="prayer" class="cms-full-width-wrapper grace-church-prayer-wrap reveal">
+        <div class="cms-inner-container">
+            <div class="cms-row-box row container cms-flex-center">
+                <div class="cms-inner-container col-sm-12 cms-center-column">
+                    <div class="cms-content-item" data-type="text">
+                        <div class="section-wrapper">
+                            <div class="section-title-box">
+                                <div class="title-icon">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </div>
+                                <h2 class="section-title">기도사역</h2>
+                            </div>
+                            <div class="title-underline-left"></div>
+                            <p class="title-desc">중보기도를 통해 하나님의 뜻을 이루어가는 사역입니다</p>
+                            <div class="content-row reverse">
+                                <div class="image-box">
+                                    <img src="[ASSET_PATH]/prayer-main.jpg" alt="기도사역"> <!-- @layoutPath/Images/ -->
+                                </div>
+                                <div class="text-box-group">
+                                    <div class="text-card verse-card">
+                                        <p class="verse-quote">"너희가 내 안에 거하고 내 말이 너희안에 거하면 무엇이든지 원하는 대로 구하라 그리하면 이루리라"</p>
+                                        <p class="verse-ref">요한복음 15:7</p>
+                                    </div>
+                                    <div class="text-card white-card">
+                                        <h3 class="card-title flex-title"><span class="accent-bar"></span>기도사역 소개</h3>
+                                        <p class="card-text">중보는 일반적으로 적대적인 관계의 둘 사이에 일을 주선하는 사람을 의미합니다. 성경에서는 하나님과 죄인된 사람 사이의 관계를 회복하는 것을 의미합니다. 헬라어로는 '메시테스'로 이는 하나님과 인간의 깨어진 관계를 회복 시켜주신 예수 그리스도를 가리키는데 쓰였습니다.</p>
+                                        <p class="card-text">예수 그리스도께서는 하나님과 인간 사이에 죄로 인해 막힌 담을 헐어버리고 단 한분의 중보자가 되셨습니다. 중보기도를 통해 하나님의 소망하심과 담임목사의 사역과 교회의 모든 성도들을 위해 중보기도하여 하나님께서 원하시는 간절한 소망을 이루기 위하여 우리의 헌신과 기도를 하나님께 드리는 것입니다.</p>
+                                    </div>
+                                    <div class="text-card gray-card">
+                                        <p class="card-text">저희 은혜교회는 하나님의 성소에 불과 향이 꺼짐없이 피어오른것처럼 주의 전에 기도의 향이 끊임없이 피어오를 수 있도록 하고 있습니다. 기도에 헌신된 사람들이 열방과 민족, 교회와 성도들의 가정, 그리고 개인의 기도제목을 붙잡고 기도로 섬기고 있습니다.</p>
+                                    </div>
+                                    <div class="text-card blue-card">
+                                        <h3 class="card-title flex-title"><span class="material-symbols-outlined">calendar_today</span>중보기도팀</h3>
+                                        <p class="card-text">주일부터 토요일까지 매일 팀을 구성하여 중보기도하는 사역입니다. 평일에는 교회공의 기도제목과 긴급 기도제목을 가지고 각 요일의 팀원들이 모여 기도하며, 주일에는 드려지는 주일예배와 말씀 선포자인 목사님을 위하여 기도합니다.</p>
+                                        <div class="info-badge">
+                                            <h4 class="badge-title flex-title"><span class="material-symbols-outlined">check_circle</span>참여 안내</h4>
+                                            <p class="badge-text">이 사역에 동참을 원하시는 분들은 교회출석 6개월 이상의 세례교인으로 원하시는 요일을 정하셔서 교회 사무실에 문의하여 주시면 됩니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script>
+$(document).ready(function() {
+    // 1. Smooth Scroll for Navigation Links
+    $('.cms-content-root .nav-link, .cms-content-root .btn-action').on('click', function(e) {
+        if (this.hash !== "") {
+            e.preventDefault();
+            var hash = this.hash;
+            $('html, body').animate({
+                scrollTop: $(hash).offset().top - 80 // Adjust for fixed header height
+            }, 800);
+
+            // Close mobile menu if open
+            $('.cms-content-root .nav-menu').removeClass('active');
+        }
+    });
+
+    // 2. Mobile Menu Toggle
+    $('.cms-content-root .mobile-menu-btn').on('click', function() {
+        $('.cms-content-root .nav-menu').toggleClass('active');
+
+        // Toggle Icon
+        var icon = $(this).find('.material-symbols-outlined');
+        if ($('.cms-content-root .nav-menu').hasClass('active')) {
+            icon.text('close');
+        } else {
+            icon.text('menu');
+        }
+    });
+
+    // 3. Reveal on Scroll (Intersection Observer)
+    var revealCallback = function(entries, observer) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                $(entry.target).addClass('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    var revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.15
+    });
+
+    $('.cms-content-root .reveal').each(function() {
+        revealObserver.observe(this);
+    });
+});
+    </script>
+</body>
+</html>
